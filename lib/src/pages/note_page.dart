@@ -9,6 +9,7 @@ import 'package:diff_match_patch/diff_match_patch.dart';
 import 'package:simple_ripple_animation/simple_ripple_animation.dart';
 import '../models/note.dart';
 import '../services/firestore_service.dart';
+import '../utils/download.dart';
 
 class NotePage extends StatefulWidget {
   final String noteName;
@@ -188,6 +189,15 @@ class _NotePageState extends State<NotePage> {
     }
   }
 
+  void _downloadAsTxt() {
+    final text = _controller.text;
+    if (text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Nothing to download')));
+      return;
+    }
+    downloadTextFile('${widget.noteName}.txt', text);
+  }
+
   void _showQrCode() {
     String url = Uri.base.toString();
     showDialog(
@@ -317,6 +327,10 @@ class _NotePageState extends State<NotePage> {
       Tooltip(
         message: 'Copy Content',
         child: IconButton(icon: const Icon(Icons.copy), onPressed: () => _copyToClipboard(_controller.text)),
+      ),
+      Tooltip(
+        message: 'Download as .txt',
+        child: IconButton(icon: const Icon(Icons.download_rounded), onPressed: _downloadAsTxt),
       ),
       Tooltip(
         message: 'URL QR Code',
