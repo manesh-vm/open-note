@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <title>Open Note</title>
+  <script>
+    // GitHub Pages SPA fallback: send /note-name to index.html?p=/note-name
+    var path = location.pathname + location.search + location.hash;
+    sessionStorage.setItem('redirect', path);
+    location.replace('/');
+  </script>
+</head>
+<body></body>
+</html>

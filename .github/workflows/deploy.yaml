@@ -1,0 +1,73 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; never cancel a running deploy half way.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check reCAPTCHA secret
+        env:
+          RECAPTCHA_SITE_KEY_OPEN_NOTE: ${{ secrets.RECAPTCHA_SITE_KEY_OPEN_NOTE }}
+        run: |
+          if [ -z "$RECAPTCHA_SITE_KEY_OPEN_NOTE" ]; then
+            echo "::error::Repository secret RECAPTCHA_SITE_KEY_OPEN_NOTE is not set"
+            exit 1
+          fi
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.41.x'
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+      - name: Build web
+        env:
+          RECAPTCHA_SITE_KEY_OPEN_NOTE: ${{ secrets.RECAPTCHA_SITE_KEY_OPEN_NOTE }}
+        run: |
+          flutter build web --release \
+            --dart-define=RECAPTCHA_SITE_KEY_OPEN_NOTE="$RECAPTCHA_SITE_KEY_OPEN_NOTE" \
+            --base-href /
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
