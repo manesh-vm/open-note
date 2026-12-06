@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:open_note/src/utils/note_name.dart';
+import 'package:open_note/features/notes/domain/note_name.dart';
 
 void main() {
   group('NoteName', () {

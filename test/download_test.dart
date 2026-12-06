@@ -4,7 +4,7 @@ library;
 import 'dart:js_interop';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:open_note/src/utils/download.dart';
+import 'package:open_note/shared/download.dart';
 import 'package:web/web.dart' as web;
 
 void main() {

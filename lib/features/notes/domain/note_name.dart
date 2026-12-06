@@ -2,6 +2,8 @@ import 'dart:math';
 
 /// Rules for note names. Must match the regex in `firestore.rules`.
 class NoteName {
+  const NoteName._();
+
   static const int minLength = 3;
   static const int maxLength = 64;
   static const int generatedLength = 12;
