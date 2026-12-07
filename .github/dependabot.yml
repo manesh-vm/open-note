@@ -4,14 +4,29 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    open-pull-requests-limit: 2
     groups:
       pub-dependencies:
         patterns: ['*']
+  # Test-only tooling: one grouped PR, and no major bumps (firebase and
+  # @firebase/rules-unit-testing must be upgraded together, by hand).
   - package-ecosystem: npm
     directory: /test_rules
     schedule:
       interval: monthly
+    open-pull-requests-limit: 1
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+    groups:
+      test-rules-dependencies:
+        patterns: ['*']
+  # The Pages actions are bumped together in one PR.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    open-pull-requests-limit: 1
+    groups:
+      github-actions:
+        patterns: ['*']
