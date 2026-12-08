@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 2
+    # go_router 18+ needs Dart 3.12; CI pins Flutter 3.41 (Dart 3.11).
+    # Remove this once the pinned Flutter version is raised.
+    ignore:
+      - dependency-name: go_router
+        update-types: ['version-update:semver-major']
     groups:
       pub-dependencies:
         patterns: ['*']
